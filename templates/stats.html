@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <title>Statistiques des ventes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <h1>Statistiques des ventes</h1>
+
+        <p>Chiffre d'affaires total : {{ chiffre_affaires }} €</p>
+        <p>Produit le plus vendu : {{ produit_plus_vendu[0] }} ({{ produit_plus_vendu[1] }} unités)</p>
+        <p>Client le plus dépensier : {{ client_plus_depense.nom }} ({{ client_plus_depense.total_ventes() }} €)</p>
+
+        <h2>Répartition par catégorie</h2>
+        <div class="table-wrapper">
+            <table class="clients-table">
+                <thead>
+                    <tr>
+                        <th>Catégorie</th>
+                        <th>Nombre de clients</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for cat, nb in repartition_cat.items() %}
+                    <tr>
+                        <td>{{ cat }}</td>
+                        <td>{{ nb }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <h2>Chiffre d'affaires par mois</h2>
+        <canvas id="caMois" width="600" height="300"></canvas>
+
+        <script>
+        const ctx = document.getElementById('caMois').getContext('2d');
+        const labels = {{ ca_par_mois.keys()|list|tojson }};
+        const data = {{ ca_par_mois.values()|list|tojson }};
+        const chart = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: 'Chiffre d\'affaires par mois (€)',
+                    data: data,
+                    backgroundColor: 'rgba(75, 192, 192, 0.5)',
+                    borderColor: 'rgba(75, 192, 192, 1)',
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+        </script>
+
+        <p><a href="/" class="back-link">← Retour à l'accueil</a></p>
+    </div>
+</body>
+</html>

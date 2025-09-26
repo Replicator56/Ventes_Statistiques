@@ -1,0 +1,148 @@
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f4f4;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+h1 {
+    text-align: center;
+    color: #1a73e8;
+    margin-bottom: 30px;
+    font-size: 2em;
+}
+
+/* Tableau */
+.table-wrapper {
+    overflow-x: auto; /* scroll horizontal sur petit écran */
+}
+
+.clients-table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+
+.clients-table th, .clients-table td {
+    padding: 12px 15px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+    white-space: nowrap; /* empêche le contenu de casser */
+}
+
+.clients-table th {
+    background-color: #1a73e8;
+    color: #fff;
+    font-weight: 600;
+}
+
+.clients-table tr:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+.clients-table tr:hover {
+    background-color: #e6f2ff;
+}
+
+a {
+    color: #1a73e8;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.btn {
+    display: inline-block;
+    padding: 6px 12px;
+    background-color: #1a73e8;
+    color: #fff;
+    border-radius: 4px;
+    font-size: 0.9em;
+    transition: background-color 0.3s ease;
+}
+
+.btn:hover {
+    background-color: #155ab6;
+}
+
+.back-link {
+    display: inline-block;
+    margin-top: 20px;
+    color: #555;
+    font-weight: 500;
+}
+
+.back-link:hover {
+    color: #1a73e8;
+}
+
+/* Badges simples */
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.8em;
+    font-weight: 500;
+    color: #fff;
+}
+
+.badge.vip { background-color: #ff6b6b; }
+.badge.standard { background-color: #1a73e8; }
+.badge.premium { background-color: #f9a825; }
+
+/* Responsive : réduire la taille des polices sur petit écran */
+@media screen and (max-width: 600px) {
+    h1 {
+        font-size: 1.5em;
+    }
+
+    .clients-table th, .clients-table td {
+        padding: 8px 10px;
+        font-size: 0.85em;
+    }
+
+    .btn {
+        padding: 4px 8px;
+        font-size: 0.8em;
+    }
+
+    .badge {
+        padding: 2px 6px;
+        font-size: 0.7em;
+    }
+}
+
+.dashboard-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.dashboard-links .btn {
+    flex: 1 1 200px;
+    text-align: center;
+    padding: 15px 20px;
+    font-size: 1.1em;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.dashboard-links .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <title>Ajouter Vente</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Ajouter une vente</h1>
+        <form method="POST">
+            <label>Client :</label>
+            <select name="client_id" required>
+                {% for c in clients %}
+                <option value="{{ c.id }}">{{ c.nom }} ({{ c.categorie }})</option>
+                {% endfor %}
+            </select>
+            <label>Produit :</label>
+            <input type="text" name="produit" required>
+            <label>Quantité :</label>
+            <input type="number" name="quantite" min="1" required>
+            <label>Prix unitaire (€) :</label>
+            <input type="number" name="prix" step="0.01" min="0" required>
+            <label>Date de vente :</label>
+            <input type="date" name="datevente" required>
+            <input type="submit" value="Ajouter">
+        </form>
+        <p><a href="{{ url_for('route_clients') }}" class="back-link">← Retour</a></p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <title>Ajouter Client</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Ajouter un client</h1>
+        <form method="POST">
+            <label>Nom :</label>
+            <input type="text" name="nom" required>
+            <label>Email :</label>
+            <input type="text" name="email" required>
+            <label>Catégorie :</label>
+            <select name="categorie" required>
+                <option value="Standard">Standard</option>
+                <option value="Premium">Premium</option>
+                <option value="VIP">VIP</option>
+            </select>
+            <input type="submit" value="Ajouter">
+        </form>
+        <p><a href="{{ url_for('route_clients') }}" class="back-link">← Retour</a></p>
+    </div>
+</body>
+</html>

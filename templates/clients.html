@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <title>Clients</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Liste des clients</h1>
+
+        <div class="table-wrapper">
+            <table class="clients-table">
+                <thead>
+                    <tr>
+                        <th>Nom</th>
+                        <th>Email</th>
+                        <th>Catégorie</th>
+                        <th>Total ventes (€)</th>
+                        <th>Détails</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for c in clients %}
+                    <tr>
+                        <td>{{ c.nom }}</td>
+                        <td>{{ c.email }}</td>
+                        <td><span class="badge {{ c.categorie|lower }}">{{ c.categorie }}</span></td>
+                        <td>{{ c.total_ventes() }}</td>
+                        <td><a class="btn" href="{{ url_for('route_ventes', client_id=c.id) }}">Voir ventes</a></td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <p><a href="/" class="back-link">← Retour à l'accueil</a></p>
+    </div>
+</body>
+</html>

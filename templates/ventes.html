@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <title>Ventes de {{ client.nom }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Ventes de {{ client.nom }}</h1>
+        <p>Email : {{ client.email }} | Catégorie : {{ client.categorie }} | Total ventes : {{ client.total_ventes() }} €</p>
+
+        <div class="table-wrapper">
+            <table class="clients-table">
+                <thead>
+                    <tr>
+                        <th>Produit</th>
+                        <th>Quantité</th>
+                        <th>Prix unitaire (€)</th>
+                        <th>Date vente</th>
+                        <th>Montant (€)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for v in ventes %}
+                    <tr>
+                        <td>{{ v.produit }}</td>
+                        <td>{{ v.quantite }}</td>
+                        <td>{{ v.prix_unitaire }}</td>
+                        <td>{{ v.date_vente.strftime("%Y-%m-%d") }}</td>
+                        <td>{{ v.montant() }}</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+
+        <p><a href="{{ url_for('route_clients') }}" class="back-link">← Retour à la liste des clients</a></p>
+    </div>
+</body>
+</html>

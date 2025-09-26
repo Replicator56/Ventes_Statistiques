@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <title>Analyse des ventes</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Analyse des ventes</h1>
+
+        <div class="dashboard-links">
+            <a class="btn" href="{{ url_for('route_clients') }}">📋 Liste des clients</a>
+            <a class="btn" href="{{ url_for('route_stats') }}">📊 Statistiques</a>
+            <a class="btn" href="{{ url_for('add_client') }}">➕ Ajouter Client</a>
+            <a class="btn" href="{{ url_for('add_vente') }}">➕ Ajouter Vente</a>
+            <a class="btn" href="{{ url_for('export_csv') }}">💾 Export CSV</a>
+            <a class="btn" href="{{ url_for('export_json') }}">💾 Export JSON</a>
+        </div>
+    </div>
+</body>
+</html>
